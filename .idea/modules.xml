@@ -2,7 +2,9 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/task-tracker-backend/task-tracker-backend.iml" filepath="$PROJECT_DIR$/task-tracker-backend/task-tracker-backend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/task-tracker-email-sender/TaskTracker.task-tracker-email-sender.iml" filepath="$PROJECT_DIR$/.idea/modules/task-tracker-email-sender/TaskTracker.task-tracker-email-sender.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/task-tracker-frontend/TaskTracker.task-tracker-frontend.iml" filepath="$PROJECT_DIR$/.idea/modules/task-tracker-frontend/TaskTracker.task-tracker-frontend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/task-tracker-scheduler/TaskTracker.task-tracker-scheduler.iml" filepath="$PROJECT_DIR$/.idea/modules/task-tracker-scheduler/TaskTracker.task-tracker-scheduler.iml" />
     </modules>
   </component>
 </project>
