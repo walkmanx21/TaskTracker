@@ -1,0 +1,5 @@
+ext {
+    versions = [
+            'flyway': '11.14.0'
+    ]
+}
