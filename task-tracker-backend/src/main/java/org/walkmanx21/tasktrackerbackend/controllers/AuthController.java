@@ -2,11 +2,11 @@ package org.walkmanx21.tasktrackerbackend.controllers;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.RequestEntity;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.walkmanx21.tasktrackerbackend.dto.UserRequestDto;
+import org.walkmanx21.tasktrackerbackend.services.AuthService;
 import org.walkmanx21.tasktrackerbackend.validation.UserRequestDtoValidator;
 
 @RestController
@@ -14,6 +14,7 @@ import org.walkmanx21.tasktrackerbackend.validation.UserRequestDtoValidator;
 public class AuthController {
 
     private final UserRequestDtoValidator userRequestDtoValidator;
+    private final AuthService authService;
 
     @InitBinder
     protected void initBinder(WebDataBinder binder) {
@@ -22,7 +23,7 @@ public class AuthController {
 
     @PostMapping("/user")
     public RequestEntity<String> register(@RequestBody @Valid UserRequestDto userRequestDto) {
-        System.out.println();
+        authService.register(userRequestDto);
         return null;
     }
 }

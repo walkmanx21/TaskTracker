@@ -1,5 +1,5 @@
 ext {
     versions = [
-            'flyway': '11.14.0'
+            'modelmapper': '3.2.5'
     ]
 }

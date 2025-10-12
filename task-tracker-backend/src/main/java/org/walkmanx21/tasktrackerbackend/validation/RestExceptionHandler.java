@@ -1,5 +1,7 @@
 package org.walkmanx21.tasktrackerbackend.validation;
 
+import lombok.extern.slf4j.Slf4j;
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -11,9 +13,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.walkmanx21.tasktrackerbackend.dto.ErrorResponseDto;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestControllerAdvice
 @Component
+@Slf4j
 public class RestExceptionHandler {
 
     @ExceptionHandler(BindException.class)
@@ -24,6 +28,19 @@ public class RestExceptionHandler {
                 .map(DefaultMessageSourceResolvable::getDefaultMessage)
                 .toList();
         return errorResponseDtoBuilder(errors);
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponseDto handleConstraintViolationException(ConstraintViolationException e) {
+        ErrorResponseDto responseDto = new ErrorResponseDto();
+        if (Objects.equals(e.getConstraintName(), "users_username_key")) {
+            responseDto.setMessage("Пользователь с данным username уже существует");
+        }
+        if (Objects.equals(e.getConstraintName(), "users_email_key")) {
+            responseDto.setMessage("Пользователь с данным email уже существует");
+        }
+        return responseDto;
     }
 
     private ErrorResponseDto errorResponseDtoBuilder(List<String> errors) {
